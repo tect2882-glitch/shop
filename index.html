@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f6f1">
+    <title>바람상점 | 매일 곁에 두는 물건</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="바람상점 홈">
+        <span class="brand__mark" aria-hidden="true">B</span>
+        <span>바람상점</span>
+      </a>
+      <p class="header-note">작은 물건, 기분 좋은 하루</p>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="바람상점">
+        <div class="hero__copy">
+          <p class="eyebrow">A LITTLE BREEZE FOR YOUR DAY</p>
+          <h1>바람상점</h1>
+          <p class="hero__description">
+            매일의 순간을 조금 더 다정하게 만들어 줄<br class="desktop-break">
+            작은 물건들을 모았어요.
+          </p>
+          <a class="hero__link" href="#products">천천히 둘러보기 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <span class="sun"></span>
+          <span class="hill hill--back"></span>
+          <span class="hill hill--front"></span>
+          <span class="art-caption">take it<br>easy</span>
+        </div>
+        <span class="hero__index" aria-hidden="true">01 / 03</span>
+      </section>
+
+      <section class="products-section" id="products" aria-labelledby="products-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">GOOD THINGS, EVERY DAY</p>
+            <h2 id="products-title">오늘의 작은 발견</h2>
+          </div>
+          <p class="section-heading__note">바람상점의 추천 아이템</p>
+        </div>
+        <p class="status-message" id="products-status" role="status" aria-live="polite">상품을 불러오고 있어요...</p>
+        <div class="product-grid" id="product-list" aria-label="상품 목록"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand--footer" href="./">
+        <span class="brand__mark" aria-hidden="true">B</span>
+        <span>바람상점</span>
+      </a>
+      <p>당신의 하루에 가벼운 바람이 머물기를.</p>
+      <span class="footer-copy">© 2026 BARAME STORE</span>
+    </footer>
+  </body>
+</html>
