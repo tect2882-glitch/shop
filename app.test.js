@@ -7,6 +7,8 @@ class TestElement {
     this.children = [];
     this.className = "";
     this.attributes = {};
+    this.listeners = new Map();
+    this.value = "";
     this.classList = {
       add: (className) => {
         this.className = `${this.className} ${className}`.trim();
@@ -43,12 +45,22 @@ class TestElement {
   setAttribute(name, value) {
     this.attributes[name] = value;
   }
+
+  addEventListener(eventName, listener) {
+    this.listeners.set(eventName, listener);
+  }
+
+  dispatch(eventName) {
+    this.listeners.get(eventName)?.();
+  }
 }
 
 async function loadApp(fetchImplementation) {
   const elements = new Map([
     ["#products", new TestElement("ul")],
     ["#message", new TestElement("p")],
+    ["#search", new TestElement("input")],
+    ["#reset", new TestElement("button")],
   ]);
   globalThis.document = {
     createElement: (tagName) => new TestElement(tagName),
@@ -62,6 +74,8 @@ async function loadApp(fetchImplementation) {
   return {
     products: elements.get("#products"),
     message: elements.get("#message"),
+    search: elements.get("#search"),
+    reset: elements.get("#reset"),
   };
 }
 
@@ -107,4 +121,43 @@ test("rejects a non-array response and reports when no valid products remain", a
   }));
   assert.equal(noValidProducts.products.children.length, 0);
   assert.equal(noValidProducts.message.textContent, "등록된 상품이 없습니다.");
+});
+
+test("filters from the original products and reset restores the full list", async () => {
+  const { products, message, search, reset } = await loadApp(async () => ({
+    ok: true,
+    json: async () => [
+      { id: "P01", name: "머그컵", price: 12000 },
+      { id: "P02", name: "에코백", price: 18000 },
+      { id: "P03", name: "노트", price: 5000 },
+    ],
+  }));
+
+  search.value = "에코";
+  search.dispatch("input");
+  assert.equal(products.children.length, 1);
+  assert.equal(products.children[0].textContent.includes("에코백"), true);
+
+  search.value = "없는 상품";
+  search.dispatch("input");
+  assert.equal(products.children.length, 0);
+  assert.equal(
+    message.textContent,
+    "검색 결과가 없습니다. 검색 초기화를 눌러 전체 상품을 보세요.",
+  );
+
+  search.value = "노트";
+  search.dispatch("input");
+  assert.equal(products.children.length, 1);
+  assert.equal(products.children[0].textContent.includes("노트"), true);
+  assert.equal(message.textContent, "");
+
+  search.value = "에코";
+  reset.dispatch("click");
+  assert.equal(search.value, "");
+  assert.equal(message.textContent, "");
+  assert.equal(products.children.length, 3);
+  assert.equal(products.children[0].children[0].children[0].src, "./images/mug_photo.png");
+  assert.equal(products.children[1].children[0].children[0].src, "./images/pouch_photo.png");
+  assert.equal(products.children[2].children[0].children[0].src, "./images/desk_scene.png");
 });
