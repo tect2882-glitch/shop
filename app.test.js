@@ -61,6 +61,8 @@ async function loadApp(fetchImplementation) {
     ["#message", new TestElement("p")],
     ["#search", new TestElement("input")],
     ["#reset", new TestElement("button")],
+    ["#cart", new TestElement("ul")],
+    ["#summary", new TestElement("p")],
   ]);
   globalThis.document = {
     createElement: (tagName) => new TestElement(tagName),
@@ -76,6 +78,8 @@ async function loadApp(fetchImplementation) {
     message: elements.get("#message"),
     search: elements.get("#search"),
     reset: elements.get("#reset"),
+    cart: elements.get("#cart"),
+    summary: elements.get("#summary"),
   };
 }
 
@@ -160,4 +164,35 @@ test("filters from the original products and reset restores the full list", asyn
   assert.equal(products.children[0].children[0].children[0].src, "./images/mug_photo.png");
   assert.equal(products.children[1].children[0].children[0].src, "./images/pouch_photo.png");
   assert.equal(products.children[2].children[0].children[0].src, "./images/desk_scene.png");
+});
+
+test("adds products, validates quantity changes, and removes cart items", async () => {
+  const { products, message, cart, summary } = await loadApp(async () => ({
+    ok: true,
+    json: async () => [
+      { id: "P01", name: "머그컵", price: 12000 },
+      { id: "P02", name: "에코백", price: 18000 },
+    ],
+  }));
+
+  assert.equal(cart.children[0].textContent, "장바구니가 비어 있습니다.");
+  products.children[0].children[1].children[2].dispatch("click");
+  assert.equal(cart.children.length, 1);
+  assert.equal(cart.children[0].textContent.includes("머그컵"), true);
+  assert.equal(cart.children[0].textContent.includes("12,000원"), true);
+  assert.equal(summary.textContent, "");
+
+  let quantityInput = cart.children[0].children[1].children[1];
+  assert.equal(quantityInput.value, "1");
+  quantityInput.value = "-1";
+  quantityInput.dispatch("change");
+  assert.equal(
+    message.textContent,
+    "허용되지 않는 수량: -1 (1~99 사이의 정수만 입력할 수 있습니다)",
+  );
+  assert.equal(cart.children[0].children[1].children[1].value, "1");
+
+  cart.children[0].children[1].children[2].dispatch("click");
+  assert.equal(cart.children[0].textContent, "장바구니가 비어 있습니다.");
+  assert.equal(message.textContent, "");
 });
