@@ -32,6 +32,11 @@ a {
   text-decoration: none;
 }
 
+:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
+}
+
 .site-header,
 .site-footer {
   display: flex;
@@ -242,11 +247,17 @@ main {
 
 .products {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+@media (min-width: 800px) {
+  .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .product-card {
@@ -320,6 +331,7 @@ main {
 }
 
 .product-card__button {
+  min-height: 44px;
   padding: 8px 11px;
   border: 1px solid #d5ddd2;
   border-radius: 3px;
@@ -328,7 +340,6 @@ main {
   font: inherit;
   font-size: 11px;
   font-weight: 600;
-  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -394,10 +405,8 @@ main {
   }
 
   .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px 14px;
   }
-
 }
 
 @media (max-width: 480px) {
