@@ -4,6 +4,7 @@ import {
   MIN_QTY,
   removeItem,
   setQuantity,
+  summarize,
 } from "./cart.js";
 import { filterProducts } from "./search.js";
 
@@ -24,7 +25,8 @@ const productById = new Map();
 
 function renderCart() {
   cartList.replaceChildren();
-  summary.textContent = "";
+  const totals = summarize(state.cart, [...productById.values()]);
+  summary.textContent = `소계 ${priceFormatter.format(totals.subtotal)}원 · 배송비 ${priceFormatter.format(totals.shipping)}원 · 합계 ${priceFormatter.format(totals.payable)}원`;
 
   if (state.cart.length === 0) {
     const emptyMessage = document.createElement("li");
