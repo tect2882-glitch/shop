@@ -7,6 +7,7 @@ import {
   summarize,
 } from "./cart.js";
 import { filterProducts } from "./search.js";
+import { loadCart, saveCart } from "./storage.js";
 
 const productList = document.querySelector("#products");
 const message = document.querySelector("#message");
@@ -85,6 +86,7 @@ function renderCart() {
 function update(change) {
   try {
     state.cart = change();
+    saveCart(localStorage, state.cart);
   } catch (error) {
     message.textContent =
       error instanceof RangeError
@@ -185,6 +187,10 @@ async function showProducts() {
       productById.set(product.id, product);
     });
 
+    const restoredCart = loadCart(localStorage, validProducts);
+    state.cart = restoredCart.cart;
+    renderCart();
+
     const originalProducts = validProducts;
     searchInput.addEventListener("input", () => {
       const matchingProducts = filterProducts(originalProducts, searchInput.value);
@@ -204,8 +210,12 @@ async function showProducts() {
     });
 
     if (validProducts.length === 0) {
-      message.textContent = "등록된 상품이 없습니다.";
+      message.textContent = restoredCart.warning || "등록된 상품이 없습니다.";
       return;
+    }
+
+    if (restoredCart.warning) {
+      message.textContent = restoredCart.warning;
     }
 
     renderProducts(originalProducts);
