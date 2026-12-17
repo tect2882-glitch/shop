@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#f7f6f1">
     <title>바람상점 | 매일 곁에 두는 물건</title>
     <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./site.js"></script>
     <script type="module" src="./app.js"></script>
   </head>
   <body>
@@ -18,8 +19,9 @@
         <span>바람상점</span>
       </a>
       <nav class="site-nav" aria-label="주요 메뉴">
-        <a class="site-nav__link" href="#products-section">상품 보기</a>
-        <a class="site-nav__link" href="#cart-section">장바구니</a>
+        <a class="site-nav__link" href="#products">상품 보기</a>
+        <a id="favorites-nav-link" class="site-nav__link" href="./favorites.html">찜</a>
+        <a id="cart-nav-link" class="site-nav__link" href="./cart.html">장바구니</a>
         <div class="theme-controls" role="group" aria-label="화면 모드">
           <button id="theme-light" type="button" aria-label="화이트 모드" aria-pressed="true">백</button>
           <button id="theme-dark" type="button" aria-label="다크 모드" aria-pressed="false">흑</button>
@@ -29,22 +31,16 @@
 
     <main>
       <section class="hero" aria-label="바람상점">
+        <span class="hero__cloud hero__cloud--one" aria-hidden="true"></span>
+        <span class="hero__cloud hero__cloud--two" aria-hidden="true"></span>
+        <span class="hero__cloud hero__cloud--three" aria-hidden="true"></span>
         <div class="hero__copy">
-          <p class="eyebrow">A LITTLE BREEZE FOR YOUR DAY</p>
           <h1>바람상점</h1>
-          <p class="hero__description">
-            매일의 순간을 조금 더 다정하게 만들어 줄<br class="desktop-break">
-            작은 물건들을 모았어요.
-          </p>
-          <a class="hero__link" href="#products">천천히 둘러보기 <span aria-hidden="true">↓</span></a>
+          <a class="hero__link" href="#products">상품 보기 <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero__art" aria-hidden="true">
           <span class="sun"></span>
-          <span class="hill hill--back"></span>
-          <span class="hill hill--front"></span>
-          <span class="art-caption">take it<br>easy</span>
         </div>
-        <span class="hero__index" aria-hidden="true">01 / 03</span>
       </section>
 
       <section class="products-section" id="products-section" aria-labelledby="products-title">
@@ -68,22 +64,26 @@
           </button>
         </div>
         <p id="message" role="status" class="status-message" aria-live="polite"></p>
-        <p id="count"></p>
+        <div class="catalog-toolbar">
+          <p id="count" class="catalog-toolbar__count"></p>
+          <div class="catalog-toolbar__buttons" role="group" aria-label="상품 정렬 및 보기">
+            <button id="sort-korean" class="catalog-toolbar__button" type="button" aria-pressed="false">ㄱㄴ</button>
+            <button id="sort-price-asc" class="catalog-toolbar__button" type="button" aria-pressed="false">오름</button>
+            <button id="sort-price-desc" class="catalog-toolbar__button" type="button" aria-pressed="false">내림</button>
+            <button id="view-grid" class="catalog-toolbar__button" type="button" aria-pressed="true">목록</button>
+            <button id="view-list" class="catalog-toolbar__button" type="button" aria-pressed="false">리스</button>
+          </div>
+        </div>
         <ul id="products" class="products"></ul>
-        <section id="cart-section" aria-labelledby="cart-title">
-          <h2 id="cart-title">장바구니</h2>
-          <ul id="cart"></ul>
-          <p id="summary"></p>
-        </section>
       </section>
     </main>
 
     <footer class="site-footer">
       <a class="brand brand--footer" href="./">
-        <span class="brand__mark" aria-hidden="true">B</span>
+        <span class="brand__mark brand__mark--wind" aria-hidden="true">💨</span>
         <span>바람상점</span>
       </a>
-      <p>당신의 하루에 가벼운 바람이 머물기를.</p>
+      <p>쇼핑하는 동안 무거운 짐을 들어줄 가벼운 바람으로 깃들기를</p>
       <span class="footer-copy">© 2026 BARAME STORE</span>
     </footer>
   </body>

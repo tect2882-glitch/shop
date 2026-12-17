@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f6f1">
+    <title>장바구니 | 바람상점</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./site.js"></script>
+    <script type="module" src="./cart-page.js"></script>
+  </head>
+  <body>
+    <div class="announcement-bar">
+      바람상점 - 환영합니다. 기분 좋은 하루 보내세요.
+    </div>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="바람상점 홈">
+        <span class="brand__mark brand__mark--wind" aria-hidden="true">💨</span>
+        <span>바람상점</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a class="site-nav__link" href="./index.html#products">상품 보기</a>
+        <a class="site-nav__link" href="./favorites.html">찜</a>
+        <a class="site-nav__link" href="./cart.html" aria-current="page">장바구니</a>
+        <div class="theme-controls" role="group" aria-label="화면 모드">
+          <button id="theme-light" type="button" aria-label="화이트 모드" aria-pressed="true">백</button>
+          <button id="theme-dark" type="button" aria-label="다크 모드" aria-pressed="false">흑</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-section" aria-labelledby="cart-title">
+        <h1 id="cart-title" class="page-title">장바구니</h1>
+        <p id="message" role="status" class="status-message" aria-live="polite"></p>
+        <ul id="cart" class="cart-list"></ul>
+        <p id="summary" class="cart-summary"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand--footer" href="./">
+        <span class="brand__mark brand__mark--wind" aria-hidden="true">💨</span>
+        <span>바람상점</span>
+      </a>
+      <p>쇼핑하는 동안 무거운 짐을 들어줄 가벼운 바람으로 깃들기를</p>
+      <span class="footer-copy">© 2026 BARAME STORE</span>
+    </footer>
+  </body>
+</html>

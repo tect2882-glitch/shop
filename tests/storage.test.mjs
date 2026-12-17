@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadCart, saveCart, STORAGE_KEY } from "../storage.js";
+import {
+  FAVORITES_STORAGE_KEY,
+  loadCart,
+  loadFavorites,
+  saveCart,
+  saveFavorites,
+  STORAGE_KEY,
+} from "../storage.js";
 
 const products = [
   { id: "P01", name: "머그컵", price: 12000 },
@@ -9,17 +16,15 @@ const products = [
 ];
 
 function fakeStorage(initialValue = null) {
-  let value = initialValue;
+  const values = new Map([[STORAGE_KEY, initialValue]]);
 
   return {
     getItem(key) {
-      assert.equal(key, STORAGE_KEY);
-      return value;
+      return values.get(key) ?? null;
     },
     setItem(key, nextValue) {
-      assert.equal(key, STORAGE_KEY);
       assert.equal(typeof nextValue, "string");
-      value = nextValue;
+      values.set(key, nextValue);
     },
   };
 }
@@ -64,5 +69,26 @@ test("없는 상품 ID와 잘못된 수량만 빼고 복원", () => {
   assert.deepEqual(loadCart(storage, products), {
     cart: [{ productId: "P01", quantity: 2 }],
     warning: "일부 항목이 올바르지 않아 제외했습니다.",
+  });
+});
+
+test("찜한 상품을 저장하고 복원", () => {
+  const storage = fakeStorage();
+  saveFavorites(storage, new Set(["P01", "P03"]));
+
+  assert.equal(storage.getItem(FAVORITES_STORAGE_KEY), '["P01","P03"]');
+  assert.deepEqual(loadFavorites(storage, products), {
+    favorites: new Set(["P01", "P03"]),
+    warning: null,
+  });
+});
+
+test("없는 상품 ID는 찜 목록에서 제외", () => {
+  const storage = fakeStorage();
+  saveFavorites(storage, new Set(["P01", "P99"]));
+
+  assert.deepEqual(loadFavorites(storage, products), {
+    favorites: new Set(["P01"]),
+    warning: "일부 찜한 상품이 올바르지 않아 제외했습니다.",
   });
 });
