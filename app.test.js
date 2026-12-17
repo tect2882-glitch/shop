@@ -61,10 +61,13 @@ async function loadApp(fetchImplementation, storedCart = "[]") {
     ["#message", new TestElement("p")],
     ["#search", new TestElement("input")],
     ["#reset", new TestElement("button")],
+    ["#theme-light", new TestElement("button")],
+    ["#theme-dark", new TestElement("button")],
     ["#cart", new TestElement("ul")],
     ["#summary", new TestElement("p")],
   ]);
   globalThis.document = {
+    documentElement: { dataset: {} },
     createElement: (tagName) => new TestElement(tagName),
     querySelector: (selector) => elements.get(selector),
   };
@@ -93,6 +96,8 @@ async function loadApp(fetchImplementation, storedCart = "[]") {
     message: elements.get("#message"),
     search: elements.get("#search"),
     reset: elements.get("#reset"),
+    lightTheme: elements.get("#theme-light"),
+    darkTheme: elements.get("#theme-dark"),
     cart: elements.get("#cart"),
     summary: elements.get("#summary"),
     storage,
@@ -113,7 +118,11 @@ test("shows valid products, skips invalid prices, and adds a named button", asyn
   assert.equal(products.children.length, 2);
   assert.equal(products.children[0].tagName, "li");
   assert.equal(products.children[0].textContent.includes("12,000원"), true);
-  assert.equal(products.children[0].children[1].children[2].textContent, "머그컵 담기");
+  assert.equal(products.children[0].children[1].children[2].textContent, "담기");
+  assert.equal(
+    products.children[0].children[1].children[2].attributes["aria-label"],
+    "머그컵 담기",
+  );
   assert.equal(products.children[1].textContent.includes("0원"), true);
   assert.equal(message.textContent, "");
 });
@@ -180,6 +189,27 @@ test("filters from the original products and reset restores the full list", asyn
   assert.equal(products.children[0].children[0].children[0].src, "./images/mug_photo.png");
   assert.equal(products.children[1].children[0].children[0].src, "./images/pouch_photo.png");
   assert.equal(products.children[2].children[0].children[0].src, "./images/desk_scene.png");
+});
+
+test("switches between white and dark display modes", async () => {
+  const { lightTheme, darkTheme } = await loadApp(async () => ({
+    ok: true,
+    json: async () => [],
+  }));
+
+  assert.equal(document.documentElement.dataset.theme, "light");
+  assert.equal(lightTheme.attributes["aria-pressed"], "true");
+  assert.equal(darkTheme.attributes["aria-pressed"], "false");
+
+  darkTheme.dispatch("click");
+  assert.equal(document.documentElement.dataset.theme, "dark");
+  assert.equal(lightTheme.attributes["aria-pressed"], "false");
+  assert.equal(darkTheme.attributes["aria-pressed"], "true");
+
+  lightTheme.dispatch("click");
+  assert.equal(document.documentElement.dataset.theme, "light");
+  assert.equal(lightTheme.attributes["aria-pressed"], "true");
+  assert.equal(darkTheme.attributes["aria-pressed"], "false");
 });
 
 test("adds products, validates quantity changes, and removes cart items", async () => {

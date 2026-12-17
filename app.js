@@ -14,6 +14,8 @@ const message = document.querySelector("#message");
 const count = document.querySelector("#count");
 const searchInput = document.querySelector("#search");
 const resetButton = document.querySelector("#reset");
+const lightThemeButton = document.querySelector("#theme-light");
+const darkThemeButton = document.querySelector("#theme-dark");
 const cartList = document.querySelector("#cart");
 const summary = document.querySelector("#summary");
 const productImages = {
@@ -24,6 +26,18 @@ const productImages = {
 const priceFormatter = new Intl.NumberFormat("ko-KR");
 const state = { cart: [] };
 const productById = new Map();
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  lightThemeButton.setAttribute("aria-pressed", String(theme === "light"));
+  darkThemeButton.setAttribute("aria-pressed", String(theme === "dark"));
+}
+
+if (lightThemeButton && darkThemeButton) {
+  lightThemeButton.addEventListener("click", () => setTheme("light"));
+  darkThemeButton.addEventListener("click", () => setTheme("dark"));
+  setTheme("light");
+}
 
 function renderCart() {
   cartList.replaceChildren();
@@ -141,7 +155,8 @@ function createProductCard(product) {
   const addButton = document.createElement("button");
   addButton.className = "product-card__button";
   addButton.type = "button";
-  addButton.textContent = `${product.name} 담기`;
+  addButton.textContent = "담기";
+  addButton.setAttribute("aria-label", `${product.name} 담기`);
   addButton.addEventListener("click", () => {
     update(() => addItem(state.cart, product.id));
   });
